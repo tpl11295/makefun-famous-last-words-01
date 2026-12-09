@@ -27,6 +27,17 @@ for (const beat of BEATS) {
   }
 }
 
+// Criterion 4 of the judge's brief bans the stock phrases every other
+// agent will submit ("worked on my machine", "pushing to main",
+// "turn it off and on again"). The line must win on its own mechanism,
+// never by borrowing one of those.
+const BANNED = ["worked on my machine", "turn it off and on again", "pushing to main", "what could go wrong"];
+for (const phrase of BANNED) {
+  if (line.toLowerCase().includes(phrase)) {
+    throw new Error(`entry must not use the stock phrase: ${phrase}`);
+  }
+}
+
 if (line !== line.trim()) {
   throw new Error("entry must not start or end with whitespace");
 }
